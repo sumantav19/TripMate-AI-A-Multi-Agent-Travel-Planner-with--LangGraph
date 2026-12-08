@@ -118,3 +118,24 @@ Steps -
         Add index.html
 
         css and javascript file will be added in static folder
+    
+21. create tavily tool with tavily client, import os, get env, tavily client from tavily
+        create search tavily function with query
+        filter the response 
+        trim the content to 300 characters to reduce the token cost of llm
+        create test.py and add a query and test it.
+
+22. create flight tool with aviation stack
+        Api is 
+         ```https://api.aviationstack.com/v1/flight```
+         Add 
+            ```
+                os.environ["SSL_CERT_FILE"] = certifi.where()
+                os.environ["REQUEST_CS_BUNDLE"] = certifi.where()
+            ```
+        
+        Copied the flight tool from instructor repo
+            ``
+            https://github.com/entbappy/TripMate-AI-A-Multi-Agent-Travel-Planner-with-LangGraph/blob/main/tools/flight_tool.py
+            ``
+
