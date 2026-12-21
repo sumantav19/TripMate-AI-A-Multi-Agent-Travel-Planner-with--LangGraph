@@ -139,3 +139,48 @@ Steps -
             https://github.com/entbappy/TripMate-AI-A-Multi-Agent-Travel-Planner-with-LangGraph/blob/main/tools/flight_tool.py
             ``
 
+23. Update backend.py
+    add a function to get database url - add sslmode=require for security on network
+
+24. Get thr GROQ_API_KEY from env
+    Define groq model access 
+        using model `openai/gpt-oss-120b`
+
+25. Define state
+
+        class TravelState(TypedDict):
+            messages: Annotated[list[AnyMessage], operator.add]
+            user_query: str
+            flight_results: str
+            hotel_results: str
+            itinerary: str
+            llm_calls: int
+
+26. Define Flight Agent - Fast Agent
+
+    Not using custom function
+    Directly using agent
+
+27. Hotel agent
+    use Tavily search and get the hotel information
+
+28. Itenary Agent
+    used llm to generate the itenary
+
+    Added message = [response]
+
+29. Final Response Agent
+    Added message = [response]
+
+30. Completed all 4 agents
+
+31. Build Graph
+
+32. edge connection
+
+33. add database connection to postgres setup
+
+34. compile the graph with checkpointer
+
+35. Function for Fast API
+
