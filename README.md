@@ -278,3 +278,53 @@ Acknowledgements
 
 Contact
 - For questions or suggestions, open an issue or contact the repository owner.
+
+
+MCP
+1. Create test mcp file
+2. Add requirements
+    langchain-mcp-adapters==0.3.0 -- for creating mcp clients
+    nest_asyncio==1.6.0 -- asynchronous programming- Allows to handle nested event loops
+    mcp==1.28.1 -- to create the custom mcp server
+3. Create a test mcp client 
+    add tavily remote mcp server in MultiServerMCPClient
+        ```
+            {
+                "tavily" :{
+                    "transport": "http",
+                    "url" :  "https://mcp.tavily.com/mcp/",
+                    "headers" : {"Authorization": f"Bearer {TAVILY_API_KEY}"}
+            }}
+    
+        ```
+4. Add function to fetch all available tools provided by tavily and print the response
+5. In test.py run the function
+    ``` Available tools:
+
+        tavily_search
+        tavily_extract
+        tavily_crawl
+        tavily_map
+        tavily_research
+    ```
+6. Create tavily search query function
+7. Add it to test and execute with query
+    print the result
+
+8. Use MCP server in tavily search
+    import few dependencies
+    updated the llm model because token usage exceeded the free limit
+        using `openai/gpt-oss-20b`
+    ```
+        from mcp_client_test import tavily_mcp_search
+        import asyncio
+        # This is to allow nested event loops for async call in FastAPI
+        import nest_asyncio
+        nest_asyncio.apply()
+    ```
+    Instead of using agent update
+    ``` 
+        hotel_results = asyncio.run(tavily_mcp_search(query))
+    ```
+9. run app.py
+
